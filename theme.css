@@ -2144,6 +2144,14 @@ body:not(#\9) .cm-s-obsidian .cm-inline-code:not(.cm-formatting) + .cm-formattin
   color: var(--claude-code-label) !important;
 }
 
+/* Code Styler 把复制按钮放在 .code-block-flair 上，并刻意用 font-size: 0 收掉
+   元素自身的文本。围栏行的通用字号规则会把它改回 12px，复制按钮的滑出动画
+   因此在 hover 时反复丢失指针、产生闪烁。启用 Code Styler 时按插件原值还原。 */
+body.code-styler .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin span.code-block-flair,
+body.code-styler .markdown-source-view.mod-cm6 .HyperMD-codeblock-end span.code-block-flair {
+  font-size: 0 !important;
+}
+
 /* Line numbers are deliberately NOT done with CSS counters here. CodeMirror 6
    only keeps the lines inside the viewport in the DOM, so once the opening
    fence carrying counter-reset scrolls out the counter loses its origin and
