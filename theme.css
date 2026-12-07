@@ -2038,43 +2038,116 @@ body:not(#\9) .cm-s-obsidian .cm-inline-code:not(.cm-formatting) + .cm-formattin
   background: var(--claude-hover);
 }
 
-.markdown-rendered pre:has(> code.language-python)::before { content: "python"; }
-.markdown-rendered pre:has(> code.language-javascript)::before { content: "javascript"; }
-.markdown-rendered pre:has(> code.language-js)::before { content: "js"; }
-.markdown-rendered pre:has(> code.language-typescript)::before { content: "typescript"; }
-.markdown-rendered pre:has(> code.language-ts)::before { content: "ts"; }
-.markdown-rendered pre:has(> code.language-json)::before { content: "json"; }
-.markdown-rendered pre:has(> code.language-html)::before { content: "html"; }
-.markdown-rendered pre:has(> code.language-css)::before { content: "css"; }
-.markdown-rendered pre:has(> code.language-bash)::before { content: "bash"; }
-.markdown-rendered pre:has(> code.language-shell)::before { content: "shell"; }
-.markdown-rendered pre:has(> code.language-powershell)::before { content: "powershell"; }
-.markdown-rendered pre:has(> code.language-sql)::before { content: "sql"; }
-.markdown-rendered pre:has(> code.language-java)::before { content: "java"; }
-.markdown-rendered pre:has(> code.language-c)::before { content: "c"; }
-.markdown-rendered pre:has(> code.language-cpp)::before { content: "cpp"; }
-.markdown-rendered pre:has(> code.language-go)::before { content: "go"; }
-.markdown-rendered pre:has(> code.language-rust)::before { content: "rust"; }
-.markdown-rendered pre:has(> code.language-yaml)::before { content: "yaml"; }
-.markdown-rendered pre:has(> code.language-markdown)::before { content: "markdown"; }
-.markdown-rendered pre:has(> code.language-csharp)::before { content: "c#"; }
-.markdown-rendered pre:has(> code.language-cs)::before { content: "c#"; }
-.markdown-rendered pre:has(> code.language-kotlin)::before { content: "kotlin"; }
-.markdown-rendered pre:has(> code.language-swift)::before { content: "swift"; }
-.markdown-rendered pre:has(> code.language-php)::before { content: "php"; }
-.markdown-rendered pre:has(> code.language-ruby)::before { content: "ruby"; }
-.markdown-rendered pre:has(> code.language-lua)::before { content: "lua"; }
-.markdown-rendered pre:has(> code.language-r)::before { content: "r"; }
-.markdown-rendered pre:has(> code.language-toml)::before { content: "toml"; }
-.markdown-rendered pre:has(> code.language-xml)::before { content: "xml"; }
-.markdown-rendered pre:has(> code.language-diff)::before { content: "diff"; }
-.markdown-rendered pre:has(> code.language-dockerfile)::before { content: "dockerfile"; }
-.markdown-rendered pre:has(> code.language-jsx)::before { content: "jsx"; }
-.markdown-rendered pre:has(> code.language-tsx)::before { content: "tsx"; }
-.markdown-rendered pre:has(> code.language-vue)::before { content: "vue"; }
-.markdown-rendered pre:has(> code.language-scss)::before { content: "scss"; }
-.markdown-rendered pre:has(> code.language-zsh)::before { content: "zsh"; }
-.markdown-rendered pre:has(> code.language-sh)::before { content: "sh"; }
+/* ── 代码块右上角胶囊：语言名 + 复制按钮 ─────────────────────────────
+   参考「悬浮胶囊」样式：两段拼成一颗圆角胶囊，细边 + 柔和投影。
+   语言名来自 pre::before（按语言写入 content），复制按钮是 pre 的直接子元素，
+   两者用同一组背景/描边/投影，仅内外圆角不同，视觉上合成一颗胶囊。 */
+.markdown-rendered pre[class*="language-"]::before,
+.markdown-rendered pre:has(> code[class*="language-"])::before {
+  top: 0.5rem;
+  left: auto;
+  right: calc(0.55rem + 24px + 12px);
+  height: 24px;
+  padding: 0 0.62rem;
+  display: flex;
+  align-items: center;
+  border: 0.5px solid var(--claude-border-20, rgba(128, 128, 128, 0.2));
+  border-radius: 999px;
+  background: var(--claude-bg);
+  box-shadow: 0 1px 2px rgba(31, 30, 29, 0.05), 0 3px 8px -2px rgba(31, 30, 29, 0.06);
+  color: var(--claude-text);
+  font-family: var(--claude-font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.theme-dark .markdown-rendered pre[class*="language-"]::before,
+.theme-dark .markdown-rendered pre:has(> code[class*="language-"])::before {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 3px 10px -2px rgba(0, 0, 0, 0.4);
+}
+
+.markdown-rendered pre:has(> code[class*="language-"]) > .copy-code-button {
+  top: 0.5rem !important;
+  right: 0.55rem !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  border: 0.5px solid var(--claude-border-20, rgba(128, 128, 128, 0.2)) !important;
+  border-radius: 999px !important;
+  background: var(--claude-bg) !important;
+  box-shadow: 0 1px 2px rgba(31, 30, 29, 0.05), 0 3px 8px -2px rgba(31, 30, 29, 0.06) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+.theme-dark .markdown-rendered pre:has(> code[class*="language-"]) > .copy-code-button {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 3px 10px -2px rgba(0, 0, 0, 0.4);
+}
+
+/* ── 编辑视图：语言标签（或语言缺失时的复制图标）也是同一颗胶囊 ───── */
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin .code-block-flair {
+  top: 0.4rem !important;
+  right: 0.55rem !important;
+  height: 24px !important;
+  padding: 0 0.7rem !important;
+  display: inline-flex !important;
+  align-items: center;
+  border: 0.5px solid var(--claude-border-20, rgba(128, 128, 128, 0.2)) !important;
+  border-radius: 999px !important;
+  background: var(--claude-bg) !important;
+  box-shadow: 0 1px 2px rgba(31, 30, 29, 0.05), 0 3px 8px -2px rgba(31, 30, 29, 0.06) !important;
+  color: var(--claude-text) !important;
+  font-family: var(--claude-font-sans) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+}
+
+.theme-dark .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin .code-block-flair {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 3px 10px -2px rgba(0, 0, 0, 0.4) !important;
+}
+
+
+.markdown-rendered pre:has(> code.language-python)::before { content: "python" !important; }
+.markdown-rendered pre:has(> code.language-javascript)::before { content: "javascript" !important; }
+.markdown-rendered pre:has(> code.language-js)::before { content: "js" !important; }
+.markdown-rendered pre:has(> code.language-typescript)::before { content: "typescript" !important; }
+.markdown-rendered pre:has(> code.language-ts)::before { content: "ts" !important; }
+.markdown-rendered pre:has(> code.language-json)::before { content: "json" !important; }
+.markdown-rendered pre:has(> code.language-html)::before { content: "html" !important; }
+.markdown-rendered pre:has(> code.language-css)::before { content: "css" !important; }
+.markdown-rendered pre:has(> code.language-bash)::before { content: "bash" !important; }
+.markdown-rendered pre:has(> code.language-shell)::before { content: "shell" !important; }
+.markdown-rendered pre:has(> code.language-powershell)::before { content: "powershell" !important; }
+.markdown-rendered pre:has(> code.language-sql)::before { content: "sql" !important; }
+.markdown-rendered pre:has(> code.language-java)::before { content: "java" !important; }
+.markdown-rendered pre:has(> code.language-c)::before { content: "c" !important; }
+.markdown-rendered pre:has(> code.language-cpp)::before { content: "cpp" !important; }
+.markdown-rendered pre:has(> code.language-go)::before { content: "go" !important; }
+.markdown-rendered pre:has(> code.language-rust)::before { content: "rust" !important; }
+.markdown-rendered pre:has(> code.language-yaml)::before { content: "yaml" !important; }
+.markdown-rendered pre:has(> code.language-markdown)::before { content: "markdown" !important; }
+.markdown-rendered pre:has(> code.language-csharp)::before { content: "c#" !important; }
+.markdown-rendered pre:has(> code.language-cs)::before { content: "c#" !important; }
+.markdown-rendered pre:has(> code.language-kotlin)::before { content: "kotlin" !important; }
+.markdown-rendered pre:has(> code.language-swift)::before { content: "swift" !important; }
+.markdown-rendered pre:has(> code.language-php)::before { content: "php" !important; }
+.markdown-rendered pre:has(> code.language-ruby)::before { content: "ruby" !important; }
+.markdown-rendered pre:has(> code.language-lua)::before { content: "lua" !important; }
+.markdown-rendered pre:has(> code.language-r)::before { content: "r" !important; }
+.markdown-rendered pre:has(> code.language-toml)::before { content: "toml" !important; }
+.markdown-rendered pre:has(> code.language-xml)::before { content: "xml" !important; }
+.markdown-rendered pre:has(> code.language-diff)::before { content: "diff" !important; }
+.markdown-rendered pre:has(> code.language-dockerfile)::before { content: "dockerfile" !important; }
+.markdown-rendered pre:has(> code.language-jsx)::before { content: "jsx" !important; }
+.markdown-rendered pre:has(> code.language-tsx)::before { content: "tsx" !important; }
+.markdown-rendered pre:has(> code.language-vue)::before { content: "vue" !important; }
+.markdown-rendered pre:has(> code.language-scss)::before { content: "scss" !important; }
+.markdown-rendered pre:has(> code.language-zsh)::before { content: "zsh" !important; }
+.markdown-rendered pre:has(> code.language-sh)::before { content: "sh" !important; }
 
 .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
   border-top: 0.5px solid var(--claude-code-border);
@@ -2157,6 +2230,17 @@ body.code-styler .markdown-source-view.mod-cm6 .HyperMD-codeblock.code-styler-li
   transition: none !important;
   font-size: 0 !important;
   visibility: visible !important;
+}
+
+/* 语言标签所在的 flair 与「复制按钮」flair 是同一个元素：前者要显示语言名，
+   后者要保持插件的 font-size: 0。用行上的 language-* 类区分。 */
+body.code-styler .markdown-source-view.mod-cm6 .HyperMD-codeblock[class*="language-"] span.code-block-flair {
+  font-size: 0.72rem !important;
+}
+
+body.code-styler .markdown-source-view.mod-cm6 .HyperMD-codeblock[class*="language-"] span.code-block-flair::before,
+body.code-styler .markdown-source-view.mod-cm6 .HyperMD-codeblock[class*="language-"] span.code-block-flair::after {
+  content: none !important;
 }
 
 /* 阅读视图里的复制 / 运行按钮同样取消滑出动画，避免相同的移动目标问题。 */
@@ -2785,11 +2869,6 @@ body.code-styler .markdown-rendered pre[class*="language-"],
 body.code-styler .markdown-rendered pre:has(> code[class*="language-"]) {
   padding-top: var(--claude-code-pad-block);
   background: var(--claude-code-bg);
-}
-
-body.code-styler .markdown-rendered pre[class*="language-"]::before,
-body.code-styler .markdown-rendered pre:has(> code[class*="language-"])::before {
-  content: none;
 }
 
 /* The plugin writes its palette at runtime into `body.code-styler.theme-light`
