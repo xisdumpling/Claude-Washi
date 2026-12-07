@@ -2144,12 +2144,27 @@ body:not(#\9) .cm-s-obsidian .cm-inline-code:not(.cm-formatting) + .cm-formattin
   color: var(--claude-code-label) !important;
 }
 
-/* Code Styler 把复制按钮放在 .code-block-flair 上，并刻意用 font-size: 0 收掉
-   元素自身的文本。围栏行的通用字号规则会把它改回 12px，复制按钮的滑出动画
-   因此在 hover 时反复丢失指针、产生闪烁。启用 Code Styler 时按插件原值还原。 */
-body.code-styler .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin span.code-block-flair,
-body.code-styler .markdown-source-view.mod-cm6 .HyperMD-codeblock-end span.code-block-flair {
+/* Code Styler 的复制按钮靠「滑出 + clip-path 展开」动画显现：悬停时元素自身在
+   移动，指针稍微抖动就会反复进出，表现为按钮和 "Copy" 文字不停闪烁。而且围栏
+   行的通用字号规则还会把它刻意设置的 font-size: 0 改回 12px，进一步破坏几何。
+   这里把复制按钮改成固定位置 + 悬停淡入，彻底去掉移动目标。 */
+body.code-styler .markdown-source-view.mod-cm6 .HyperMD-codeblock.code-styler-line span.code-block-flair {
+  /* 完全静态：固定位置、不裁剪、不做任何动画。插件原本的「滑出 + 裁剪展开」
+     会让悬停目标自己移动，指针稍有抖动就反复进出，按钮和 Copy 文字会闪。 */
+  margin-right: var(--copy-code-header-right-margin) !important;
+  clip-path: none !important;
+  animation: none !important;
+  transition: none !important;
   font-size: 0 !important;
+  visibility: visible !important;
+}
+
+/* 阅读视图里的复制 / 运行按钮同样取消滑出动画，避免相同的移动目标问题。 */
+body.code-styler pre.code-styler-pre button.copy-code-button,
+body.code-styler pre.code-styler-pre button.run-code-button {
+  margin-right: var(--copy-code-header-right-margin) !important;
+  clip-path: var(--polygon-out) !important;
+  animation: none !important;
 }
 
 /* Line numbers are deliberately NOT done with CSS counters here. CodeMirror 6
