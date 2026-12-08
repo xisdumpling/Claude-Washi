@@ -2044,9 +2044,9 @@ body:not(#\9) .cm-s-obsidian .cm-inline-code:not(.cm-formatting) + .cm-formattin
    两者用同一组背景/描边/投影，仅内外圆角不同，视觉上合成一颗胶囊。 */
 .markdown-rendered pre[class*="language-"]::before,
 .markdown-rendered pre:has(> code[class*="language-"])::before {
-  top: 0.5rem;
+  top: -13px;
   left: auto;
-  right: calc(0.55rem + 24px + 12px);
+  right: calc(0.55rem + 24px + 8px);
   height: 24px;
   padding: 0 0.62rem;
   display: flex;
@@ -2067,8 +2067,25 @@ body:not(#\9) .cm-s-obsidian .cm-inline-code:not(.cm-formatting) + .cm-formattin
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 3px 10px -2px rgba(0, 0, 0, 0.4);
 }
 
-.markdown-rendered pre:has(> code[class*="language-"]) > .copy-code-button {
-  top: 0.5rem !important;
+/* 语言块：去掉块内头部条，给胶囊浮出块外留出上边距。 */
+.markdown-rendered pre[class*="language-"],
+.markdown-rendered pre:has(> code[class*="language-"]) {
+  margin-top: 1.5rem !important;
+  padding-top: var(--claude-code-pad-block) !important;
+  background: var(--claude-code-bg) !important;
+  overflow: visible !important;
+}
+
+/* 横向滚动交给内部的 code，pre 才能把胶囊露到块外。 */
+.markdown-rendered pre[class*="language-"] > code,
+.markdown-rendered pre:has(> code[class*="language-"]) > code {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.markdown-rendered pre:has(> code[class*="language-"]) > button.copy-code-button {
+  top: -13px !important;
   right: 0.55rem !important;
   width: 24px !important;
   height: 24px !important;
@@ -2089,8 +2106,6 @@ body:not(#\9) .cm-s-obsidian .cm-inline-code:not(.cm-formatting) + .cm-formattin
 
 /* ── 编辑视图：语言标签（或语言缺失时的复制图标）也是同一颗胶囊 ───── */
 .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin .code-block-flair {
-  top: 0.4rem !important;
-  right: 0.55rem !important;
   height: 24px !important;
   padding: 0 0.7rem !important;
   display: inline-flex !important;
@@ -2106,8 +2121,31 @@ body:not(#\9) .cm-s-obsidian .cm-inline-code:not(.cm-formatting) + .cm-formattin
   letter-spacing: 0.01em !important;
 }
 
+/* 位置单独提权：插件的 flair 规则带 !important 且更具体。 */
+body:not(#\9) .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin.code-styler-line span.code-block-flair {
+  top: -0.8rem !important;
+  right: 0.55rem !important;
+  transform: none !important;
+}
+
 .theme-dark .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin .code-block-flair {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 3px 10px -2px rgba(0, 0, 0, 0.4) !important;
+}
+
+.markdown-rendered pre:has(> code.language-bat)::before {
+  padding-left: 1.7rem;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 32 32"><path d="M29.4,27.6H2.5V4.5H29.4Zm-25.9-1H28.4V5.5H3.5Z" style="fill:%23d9b400"/><polygon points="6.077 19.316 5.522 18.484 10.366 15.255 5.479 11.184 6.12 10.416 12.035 15.344 6.077 19.316" style="fill:%23d9b400"/><rect x="12.7" y="18.2" width="7.8" height="1" style="fill:%23d9b400"/><rect x="2.5" y="5.5" width="26.9" height="1.9" style="fill:%23d9b400"/></svg>');
+  background-repeat: no-repeat;
+  background-position: 0.42rem center;
+  background-size: 14px 14px;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock.language-bat .code-block-flair {
+  padding-left: 1.7rem !important;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 32 32"><path d="M29.4,27.6H2.5V4.5H29.4Zm-25.9-1H28.4V5.5H3.5Z" style="fill:%23d9b400"/><polygon points="6.077 19.316 5.522 18.484 10.366 15.255 5.479 11.184 6.12 10.416 12.035 15.344 6.077 19.316" style="fill:%23d9b400"/><rect x="12.7" y="18.2" width="7.8" height="1" style="fill:%23d9b400"/><rect x="2.5" y="5.5" width="26.9" height="1.9" style="fill:%23d9b400"/></svg>') !important;
+  background-repeat: no-repeat !important;
+  background-position: 0.42rem center !important;
+  background-size: 14px 14px !important;
 }
 
 /* ── 代码块语言图标（取自 Code Styler 的图标集，MIT） ────────────────
@@ -2749,6 +2787,7 @@ body:not(#\9) .cm-s-obsidian .cm-inline-code:not(.cm-formatting) + .cm-formattin
 .markdown-rendered pre:has(> code.language-rust)::before { content: "rust" !important; }
 .markdown-rendered pre:has(> code.language-yaml)::before { content: "yaml" !important; }
 .markdown-rendered pre:has(> code.language-markdown)::before { content: "markdown" !important; }
+.markdown-rendered pre:has(> code.language-bat)::before { content: "bat" !important; }
 .markdown-rendered pre:has(> code.language-csharp)::before { content: "c#" !important; }
 .markdown-rendered pre:has(> code.language-cs)::before { content: "c#" !important; }
 .markdown-rendered pre:has(> code.language-kotlin)::before { content: "kotlin" !important; }
